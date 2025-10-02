@@ -70,10 +70,12 @@ export function useCookieConsent() {
       updated[key] = isRequired ? true : !!userValue
     }
 
+    const expiresInMs = (config.expiresInDays ?? 180) * 24 * 60 * 60 * 1000
+
     state.value = updated
-    useCookie(cookieName).value = JSON.stringify(updated)
-    useCookie('cookie_consent_timestamp').value = Date.now().toString()
-    useCookie('cookie_consent_version').value = config.consentVersion || '1'
+    useCookie(cookieName, { maxAge: expiresInMs }).value = JSON.stringify(updated)
+    useCookie('cookie_consent_timestamp', { maxAge: expiresInMs }).value = Date.now().toString()
+    useCookie('cookie_consent_version', { maxAge: expiresInMs }).value = config.consentVersion || '1'
 
     if (import.meta.client && Array.isArray(config.scripts)) {
       removeScripts(updated)

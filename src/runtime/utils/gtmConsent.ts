@@ -27,5 +27,5 @@ export function sendConsentToGTM(preferences: Record<string, boolean>, mapping: 
 
   window.gtag('consent', 'update', consent)
 
-  console.log('[DEBUG] Sending GTM consent update:', consent)
+  // console.log('[DEBUG] Sending GTM consent update:', consent)
 }
