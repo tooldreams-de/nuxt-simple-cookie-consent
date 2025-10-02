@@ -70,7 +70,7 @@ export function useCookieConsent() {
       updated[key] = isRequired ? true : !!userValue
     }
 
-    const expiresInMs = (config.expiresInDays ?? 180) * 24 * 60 * 60 * 1000
+    const expiresInMs = (config.expiresInDays ?? 180) * 24 * 60 * 60;
 
     state.value = updated
     useCookie(cookieName, { maxAge: expiresInMs }).value = JSON.stringify(updated)
